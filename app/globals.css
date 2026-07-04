@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   La Forno — design tokens
+   Dark stone-oven mood: deep charcoal/stone base, warm ember accent, cream text.
+   All colors live as CSS variables so future sections stay consistent.
+--------------------------------------------------------------------------- */
+:root {
+  /* surfaces */
+  --background: #141110;
+  --surface: #1c1714;
+  --surface-raised: #262019;
+
+  /* text */
+  --cream: #f5efe6;
+  --muted: #b3a695;
+
+  /* accent — ember orange */
+  --ember: #e8590c;
+  --ember-bright: #ff7a2f;
+  --ember-deep: #a13c05;
+
+  /* hairlines / borders */
+  --line: #372c22;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
+  --color-ember: var(--ember);
+  --color-ember-bright: var(--ember-bright);
+  --color-ember-deep: var(--ember-deep);
+  --color-line: var(--line);
+
+  /* fonts (wired from next/font in app/layout.tsx) */
+  --font-sans: var(--font-heebo), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-karantina), var(--font-heebo), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Subtle film-grain / stone noise over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+::selection {
+  background-color: var(--ember);
+  color: var(--cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero animations (steam, slow pizza spin, scroll cue)
+--------------------------------------------------------------------------- */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(15%) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  60% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-130%) translateX(var(--steam-drift, 14px)) scale(1.35);
+    opacity: 0;
+  }
+}
+
+.steam-puff {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    rgba(245, 239, 230, 0.5),
+    rgba(245, 239, 230, 0)
+  );
+  filter: blur(14px);
+  will-change: transform, opacity;
+  animation: steam-rise 5.5s ease-in-out infinite;
+}
+
+@keyframes pizza-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pizza-rotator {
+  animation: pizza-spin 120s linear infinite;
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.5;
+  }
+}
+
+.scroll-cue-icon {
+  animation: cue-bob 1.8s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: no loops, no smooth scroll
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .steam-puff {
+    animation: none;
+    opacity: 0.25;
+  }
+
+  .pizza-rotator,
+  .scroll-cue-icon {
+    animation: none;
+  }
+}
