@@ -13,7 +13,15 @@ export default function Footer() {
         </p>
         <p className="text-xs text-muted/80">
           © {new Date().getFullYear()} לה פורנו · אתר תדמית — פרויקט פורטפוליו;
-          המותג בדיוני
+          המותג בדיוני ·{" "}
+          <a
+            href="https://www.enmstudio.co.il/?utm_source=la-forno-demo&utm_medium=footer-credit"
+            target="_blank"
+            rel="noopener"
+            className="text-cream/90 underline decoration-ember/50 underline-offset-4 transition-colors hover:text-ember"
+          >
+            נבנה על ידי E&M Studio
+          </a>
         </p>
       </div>
     </footer>
